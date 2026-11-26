@@ -9,12 +9,12 @@ export function ProductGallery({ images, name }: { readonly images: readonly Sto
   const [index, setIndex] = useState(0);
   const current = images[index] ?? null;
   return (
-    <div className="lg:sticky lg:top-36">
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface shadow-card">
-        <ProductImage image={current} sizes="(min-width: 1024px) 45vw, 100vw" priority className="p-[10%]" />
+    <div className="lg:sticky lg:top-28">
+      <div className="relative aspect-square overflow-hidden bg-tile lg:aspect-[6/5]">
+        <ProductImage image={current} sizes="(min-width: 1024px) 45vw, 100vw" priority className="p-[12%]" />
       </div>
       {images.length > 1 ? (
-        <ul className="mt-3 grid grid-cols-5 gap-3" aria-label={`${name} images`}>
+        <ul className="mt-3 grid grid-cols-5 gap-3 sm:grid-cols-6" aria-label={`${name} images`}>
           {images.map((image, i) => (
             <li key={image.url}>
               <button
@@ -22,8 +22,8 @@ export function ProductGallery({ images, name }: { readonly images: readonly Sto
                 onClick={() => setIndex(i)}
                 aria-label={`Show image ${i + 1} of ${images.length}`}
                 aria-pressed={i === index}
-                className={`relative block aspect-square w-full overflow-hidden rounded-lg bg-surface ring-2 ring-offset-2 ring-offset-canvas ${
-                  i === index ? "ring-brand" : "ring-transparent hover:ring-line-strong"
+                className={`relative block aspect-square w-full overflow-hidden bg-tile transition-opacity duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand after:transition-transform after:duration-500 ${
+                  i === index ? "after:scale-x-100" : "opacity-60 after:scale-x-0 hover:opacity-100"
                 }`}
               >
                 <ProductImage image={{ ...image, alt: "" }} sizes="120px" className="p-2" />

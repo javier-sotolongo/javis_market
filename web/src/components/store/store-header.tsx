@@ -1,15 +1,15 @@
-import { ShoppingCart } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { CategoryNav } from "./category-nav";
 import { HeaderShell } from "./header-shell";
 import { SearchForm } from "./search-form";
 
-/** Logo enlazado a la portada. `tone="reversed"` para fondos azul marino (pie). */
+/** Logo enlazado a la portada. `tone="reversed"` para fondos oscuros. */
 export function Wordmark({
   tone = "color",
   variant = "wordmark",
-  className = "h-11 w-auto md:h-14",
+  className = "h-10 w-auto md:h-12",
 }: {
   readonly tone?: "color" | "reversed";
   readonly variant?: "wordmark" | "full";
@@ -31,38 +31,42 @@ export function StoreHeader({
 }) {
   return (
     <HeaderShell>
-      {/* Franja naranja superior: eco de las líneas del lema del logo. */}
-      <div aria-hidden className="h-1 bg-brand" />
-      <div className="bg-surface">
-        <div className="mx-auto grid max-w-shop grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 pt-2.5 pb-3 sm:px-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-10 md:py-3 lg:px-10">
+      <div className="mx-auto max-w-shop px-page">
+        <div className="flex h-[4.5rem] items-center gap-6 md:h-20 xl:gap-10">
           <Wordmark />
-          <div className="col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1 md:max-w-3xl">
+          {categories.length > 0 ? (
+            <div className="hidden min-w-0 xl:block">
+              <CategoryNav categories={categories} variant="inline" />
+            </div>
+          ) : null}
+          <div className="ml-auto hidden w-[min(24rem,32vw)] md:block">
             <SearchForm />
           </div>
           <Link
             href="/cart"
-            className="relative flex h-11 items-center gap-2 rounded-full bg-navy px-3.5 text-[0.9375rem] font-bold text-white shadow-card transition-colors hover:bg-navy-raised sm:px-5 md:col-start-3"
+            className="btn btn-dark btn-sm ml-auto gap-2.5 px-4 md:ml-0 md:px-5"
             aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
           >
-            <span className="relative">
-              <ShoppingCart aria-hidden className="size-[1.375rem]" strokeWidth={2.25} />
-              {cartCount > 0 ? (
-                <span
-                  aria-hidden
-                  className="absolute -top-2.5 -right-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[0.6875rem] font-extrabold text-brand-contrast ring-2 ring-navy"
-                >
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              ) : null}
-            </span>
+            <ShoppingBag aria-hidden className="size-[1.125rem]" strokeWidth={2} />
             <span className="hidden sm:inline">Cart</span>
+            <span
+              aria-hidden
+              className={`flex h-[1.375rem] min-w-[1.375rem] items-center justify-center rounded-full px-1.5 text-[0.6875rem] font-extrabold tracking-normal tabular-nums ${
+                cartCount > 0 ? "bg-brand text-navy" : "bg-white/15 text-white"
+              }`}
+            >
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
           </Link>
+        </div>
+        <div className="pb-3 md:hidden">
+          <SearchForm />
         </div>
       </div>
       {categories.length > 0 ? (
-        <div className="bg-navy on-dark">
-          <div className="mx-auto max-w-shop px-4 sm:px-6 lg:px-10">
-            <CategoryNav categories={categories} />
+        <div className="border-t border-hair xl:hidden">
+          <div className="mx-auto max-w-shop px-page">
+            <CategoryNav categories={categories} variant="scroll" />
           </div>
         </div>
       ) : null}

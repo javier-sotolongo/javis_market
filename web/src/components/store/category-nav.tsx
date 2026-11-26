@@ -9,16 +9,32 @@ interface NavCategory {
   readonly slug: string;
 }
 
-/** Categorías sobre la barra azul marino, activa en naranja; en móvil se desplaza en horizontal con un fundido. */
-export function CategoryNav({ categories }: { readonly categories: readonly NavCategory[] }) {
+/**
+ * Categorías como enlaces de texto: la activa en tinta con el punto naranja del logo.
+ *   inline  junto al logo (escritorio ancho).
+ *   scroll  fila propia bajo la cabecera, con desplazamiento horizontal y fundido (móvil y tableta).
+ */
+export function CategoryNav({
+  categories,
+  variant,
+}: {
+  readonly categories: readonly NavCategory[];
+  readonly variant: "inline" | "scroll";
+}) {
   const pathname = usePathname();
   const links = [
-    { id: "all", name: "All products", href: "/products" },
+    { id: "all", name: "Shop all", href: "/products" },
     ...categories.map((c) => ({ id: c.id, name: c.name, href: `/categories/${c.slug}` })),
   ];
   return (
     <nav aria-label="Categories">
-      <ul className="-mb-px flex scrollbar-none gap-6 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] pr-8 md:gap-8 md:[mask-image:none] md:pr-0">
+      <ul
+        className={
+          variant === "inline"
+            ? "flex items-center gap-x-6 2xl:gap-x-8"
+            : "flex scrollbar-none gap-6 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] pr-10"
+        }
+      >
         {links.map((link) => {
           const active = pathname === link.href;
           return (
@@ -26,12 +42,16 @@ export function CategoryNav({ categories }: { readonly categories: readonly NavC
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 items-center border-b-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? "border-brand font-semibold text-white"
-                    : "border-transparent text-steel hover:border-steel hover:text-white"
+                className={`relative flex min-h-11 items-center gap-2 text-small font-semibold whitespace-nowrap transition-colors duration-300 ${
+                  active ? "text-ink" : "text-ink-muted hover:text-ink"
                 }`}
               >
+                <span
+                  aria-hidden
+                  className={`size-1.5 rounded-full bg-brand transition-transform duration-500 ease-expo ${
+                    active ? "scale-100" : "-ml-3.5 scale-0"
+                  }`}
+                />
                 {link.name}
               </Link>
             </li>

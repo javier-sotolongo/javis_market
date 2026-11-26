@@ -46,9 +46,7 @@ export function AddToCartButton({
         type="submit"
         disabled={pending}
         aria-label={`Add ${productName} to cart`}
-        className={`inline-flex h-10 items-center gap-1.5 rounded-full pr-4 pl-3 text-sm font-semibold text-brand-contrast shadow-raised transition-colors disabled:cursor-wait ${
-          justAdded ? "bg-brand-active" : "bg-brand hover:bg-brand-hover active:bg-brand-active"
-        }`}
+        className={`btn min-h-10 gap-1.5 pr-4 pl-3 disabled:cursor-wait ${justAdded ? "btn-dark" : "btn-primary"}`}
       >
         {pending ? (
           <LoaderCircle aria-hidden className="size-4 animate-spin" />
@@ -60,10 +58,7 @@ export function AddToCartButton({
         {justAdded ? "Added" : "Add"}
       </button>
       {error ? (
-        <p
-          role="alert"
-          className="mt-1.5 max-w-44 rounded-md bg-white px-2 py-1 text-right text-xs font-medium text-danger shadow-sm"
-        >
+        <p role="alert" className="mt-1.5 max-w-44 bg-paper px-2 py-1 text-right text-xs font-semibold text-danger">
           {error}
         </p>
       ) : null}

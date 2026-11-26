@@ -15,12 +15,14 @@ export function Price({
   const showCompare = compareAt !== null && compareAt.amountCents > price.amountCents;
   return (
     <p className="flex flex-wrap items-baseline gap-x-2">
-      {from ? <span className="text-sm font-medium text-ink-subtle">From</span> : null}
-      <span className={size === "lg" ? "text-3xl font-bold tracking-tight text-ink" : "text-lg font-bold text-ink"}>
+      {from ? <span className="text-xs font-semibold tracking-wide text-ink-subtle uppercase">From</span> : null}
+      <span
+        className={`font-headline text-ink lining-nums tabular-nums ${size === "lg" ? "text-[2.75rem] leading-none" : "text-2xl"}`}
+      >
         {formatMoney(price)}
       </span>
       {showCompare ? (
-        <span className="text-base text-ink-subtle">
+        <span className="text-lg text-ink-subtle">
           <span className="sr-only">Regular price </span>
           <s>{formatMoney(compareAt)}</s>
         </span>

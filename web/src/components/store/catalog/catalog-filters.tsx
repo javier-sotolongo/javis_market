@@ -25,22 +25,26 @@ export function CatalogFilters({
   readonly idPrefix: string;
 }) {
   const linkClass = (active: boolean) =>
-    `flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 text-[0.9375rem] ${
-      active ? "bg-navy text-white font-semibold" : "text-ink-muted hover:bg-canvas-muted hover:text-ink"
+    `group flex min-h-10 items-center gap-2.5 text-[0.9375rem] transition-colors duration-300 ${
+      active ? "font-bold text-ink" : "text-ink-muted hover:text-ink"
     }`;
+  const dot = (active: boolean) =>
+    `size-1.5 shrink-0 rounded-full bg-brand transition-transform duration-500 ease-expo ${active ? "scale-100" : "scale-0 group-hover:scale-75"}`;
+  const heading = "mb-3 border-b border-hair pb-3 text-xs font-bold tracking-[0.18em] text-ink-subtle uppercase";
   return (
-    <div className="space-y-7">
+    <div className="space-y-10">
       <section aria-labelledby={`${idPrefix}-category`}>
-        <h2 id={`${idPrefix}-category`} className="mb-2 px-3 text-sm font-semibold text-ink">
+        <h2 id={`${idPrefix}-category`} className={heading}>
           Category
         </h2>
-        <ul className="space-y-0.5">
+        <ul>
           <li>
             <Link
               href={catalogHref("/products", params)}
               aria-current={activeSlug === null ? "page" : undefined}
               className={linkClass(activeSlug === null)}
             >
+              <span aria-hidden className={dot(activeSlug === null)} />
               All products
             </Link>
           </li>
@@ -51,10 +55,9 @@ export function CatalogFilters({
                 aria-current={activeSlug === category.slug ? "page" : undefined}
                 className={linkClass(activeSlug === category.slug)}
               >
+                <span aria-hidden className={dot(activeSlug === category.slug)} />
                 <span className="truncate">{category.name}</span>
-                <span
-                  className={`text-sm tabular-nums ${activeSlug === category.slug ? "text-steel" : "text-ink-subtle"}`}
-                >
+                <span className="ml-auto text-xs font-semibold text-ink-subtle tabular-nums">
                   {category.productCount}
                 </span>
               </Link>
@@ -64,10 +67,10 @@ export function CatalogFilters({
       </section>
 
       <section aria-labelledby={`${idPrefix}-availability`}>
-        <h2 id={`${idPrefix}-availability`} className="mb-2 px-3 text-sm font-semibold text-ink">
+        <h2 id={`${idPrefix}-availability`} className={heading}>
           Availability
         </h2>
-        <Form action={basePath} className="px-3">
+        <Form action={basePath}>
           {params.q ? <input type="hidden" name="q" value={params.q} /> : null}
           {params.sort && params.sort !== "newest" ? <input type="hidden" name="sort" value={params.sort} /> : null}
           <label className="flex min-h-10 cursor-pointer items-center gap-3 text-[0.9375rem] text-ink-muted hover:text-ink">
@@ -75,7 +78,7 @@ export function CatalogFilters({
               name="stock"
               value="in"
               defaultChecked={params.stock === "in"}
-              className="size-[1.125rem] accent-brand"
+              className="size-[1.125rem] accent-navy"
             />
             In stock only
           </label>

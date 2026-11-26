@@ -1,4 +1,6 @@
-import "@fontsource-variable/figtree";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/manrope";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BRAND_NAME } from "@javis-market/shared";
@@ -10,8 +12,8 @@ export const metadata: Metadata = {
   description: `${BRAND_NAME} online store`,
 };
 
-// Azul marino de la marca (barra de categorías y pie).
-export const viewport: Viewport = { themeColor: "#04214f" };
+// Papel de la tienda (fondo de la cabecera).
+export const viewport: Viewport = { themeColor: "#f7f4ee" };
 
 // Idioma de la tienda: inglés.
 export default function RootLayout({ children }: { readonly children: ReactNode }) {

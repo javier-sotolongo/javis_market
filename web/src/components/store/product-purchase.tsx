@@ -4,7 +4,6 @@ import { Check, LoaderCircle, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import type { Money } from "@javis-market/shared";
-import { buttonClass } from "@/components/ui/button-class";
 import { type ActionState, IDLE } from "@/lib/action-state";
 import { Price } from "./price";
 import { QuantityStepper } from "./quantity-stepper";
@@ -40,7 +39,7 @@ export function ProductPurchase({
 
   return (
     <form
-      className="space-y-6"
+      className="space-y-8"
       onSubmit={(event) => {
         event.preventDefault();
         startTransition(() => action(new FormData(event.currentTarget)));
@@ -48,22 +47,22 @@ export function ProductPurchase({
     >
       <div>
         <Price price={selected.price} compareAt={selected.compareAtPrice} size="lg" />
-        <StockStatus inStock={!soldOut} available={selected.available} className="mt-2" />
+        <StockStatus inStock={!soldOut} available={selected.available} className="mt-4" />
       </div>
 
       {hasOptions ? (
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold text-ink">
-            Size / option: <span className="font-normal text-ink-muted">{selected.title}</span>
+          <legend className="mb-3 text-xs font-bold tracking-[0.18em] text-ink-subtle uppercase">
+            Size / option · <span className="text-ink">{selected.title}</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {variants.map((variant) => (
               <label
                 key={variant.id}
-                className={`flex min-h-11 cursor-pointer flex-col justify-center rounded-md border px-4 py-1.5 text-sm transition-colors has-checked:border-ink has-checked:ring-1 has-checked:ring-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand ${
+                className={`flex min-h-12 cursor-pointer flex-col justify-center border px-5 py-1.5 text-small transition-colors duration-300 has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand ${
                   variant.available === 0
-                    ? "border-line text-ink-subtle"
-                    : "border-line-strong text-ink hover:border-ink-subtle"
+                    ? "border-hair text-ink-subtle line-through decoration-1"
+                    : "border-hair-strong text-ink hover:border-ink"
                 }`}
               >
                 <input
@@ -78,7 +77,7 @@ export function ProductPurchase({
                   className="sr-only"
                 />
                 <span className="font-semibold">{variant.title}</span>
-                {variant.available === 0 ? <span className="text-xs">Out of stock</span> : null}
+                {variant.available === 0 ? <span className="text-xs no-underline">Out of stock</span> : null}
               </label>
             ))}
           </div>
@@ -88,11 +87,11 @@ export function ProductPurchase({
       )}
 
       {soldOut ? (
-        <button type="button" disabled className={`${buttonClass("secondary", "lg")} w-full`}>
+        <button type="button" disabled className="btn btn-outline w-full">
           {hasOptions ? "This option is unavailable" : "Currently unavailable"}
         </button>
       ) : (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-stretch gap-3">
           <QuantityStepper
             id="quantity"
             name="quantity"
@@ -100,7 +99,7 @@ export function ProductPurchase({
             max={maxQuantity}
             onChange={setQuantity}
           />
-          <button type="submit" disabled={pending} className={`${buttonClass("primary", "lg")} min-w-48 flex-1`}>
+          <button type="submit" disabled={pending} className="btn btn-primary min-h-12 min-w-48 flex-1">
             {pending ? (
               <LoaderCircle aria-hidden className="size-5 animate-spin" />
             ) : (
@@ -113,24 +112,27 @@ export function ProductPurchase({
 
       <div aria-live="polite">
         {state.status === "error" ? (
-          <p role="alert" className="rounded-md bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
+          <p
+            role="alert"
+            className="border-l-2 border-danger bg-danger-soft px-4 py-3 text-small font-semibold text-danger"
+          >
             {state.message}
           </p>
         ) : null}
         {state.status === "success" ? (
-          <p className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-success-soft px-4 py-3 text-sm font-medium text-success">
+          <p className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-success bg-success-soft px-4 py-3 text-small font-semibold text-success">
             <span className="flex items-center gap-2">
               <Check aria-hidden className="size-4" />
               Added to your cart.
             </span>
-            <Link href="/cart" className="font-semibold underline underline-offset-4">
+            <Link href="/cart" className="link-u font-bold">
               View cart
             </Link>
           </p>
         ) : null}
       </div>
 
-      <p className="text-xs text-ink-subtle">SKU: {selected.sku}</p>
+      <p className="text-xs tracking-wide text-ink-subtle">SKU {selected.sku}</p>
     </form>
   );
 }

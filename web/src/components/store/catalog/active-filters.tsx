@@ -25,17 +25,14 @@ export function ActiveFilters({
         <Link
           key={chip.key}
           href={chip.href}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface pr-2.5 pl-3.5 text-sm font-medium text-ink ring-1 ring-line transition-shadow ring-inset hover:ring-line-strong"
+          className="inline-flex min-h-9 items-center gap-1.5 bg-ink pr-2.5 pl-3.5 text-small font-semibold text-white transition-colors duration-300 hover:bg-brand hover:text-navy"
           aria-label={`Remove filter ${chip.label}`}
         >
           {chip.label}
-          <X aria-hidden className="size-4 text-ink-muted" />
+          <X aria-hidden className="size-4" />
         </Link>
       ))}
-      <Link
-        href="/products"
-        className="inline-flex min-h-9 items-center px-2 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline"
-      >
+      <Link href="/products" className="link-u inline-flex min-h-9 items-center px-2 text-small font-semibold text-ink">
         Clear all
       </Link>
     </div>

@@ -19,8 +19,9 @@ server {
     server_tokens off;
     client_max_body_size 60m;
 
-    # Validación de Let's Encrypt (método webroot).
-    location /.well-known/acme-challenge/ {
+    # Validación de Let's Encrypt (método webroot). `^~` es obligatorio: sin él, la regex `~ /\.` de abajo
+    # (archivos ocultos) gana a este prefijo y los retos de certbot responden 404.
+    location ^~ /.well-known/acme-challenge/ {
         root /var/www/certbot;
     }
 

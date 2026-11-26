@@ -19,11 +19,14 @@ export function Pagination({
   totalPages,
   basePath,
   params = {},
+  className = "mt-10",
 }: {
   readonly page: number;
   readonly totalPages: number;
   readonly basePath: string;
   readonly params?: Record<string, string | undefined>;
+  /** Espaciado exterior (la tienda separa la paginación con un filete). */
+  readonly className?: string;
 }) {
   if (totalPages <= 1) return null;
   const href = (target: number) => {
@@ -33,11 +36,12 @@ export function Pagination({
     const query = search.toString();
     return query ? `${basePath}?${query}` : basePath;
   };
-  const item = "flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium";
+  const item =
+    "flex min-h-11 min-w-11 items-center justify-center px-3 text-small font-bold transition-colors duration-300";
   return (
-    <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-1">
+    <nav aria-label="Pagination" className={`flex items-center justify-center gap-1 ${className}`}>
       {page > 1 ? (
-        <Link className={`${item} gap-1 text-ink hover:bg-surface`} href={href(page - 1)}>
+        <Link className={`${item} gap-1 text-ink hover:bg-paper-deep`} href={href(page - 1)}>
           <ChevronLeft aria-hidden className="size-4" />
           <span className="hidden sm:inline">Previous</span>
           <span className="sr-only sm:hidden">Previous page</span>
@@ -55,7 +59,7 @@ export function Pagination({
                 href={href(p)}
                 aria-current={p === page ? "page" : undefined}
                 aria-label={`Page ${p}`}
-                className={`${item} ${p === page ? "bg-navy text-white" : "text-ink hover:bg-surface"}`}
+                className={`${item} ${p === page ? "bg-ink text-white" : "text-ink hover:bg-paper-deep"}`}
               >
                 {p}
               </Link>
@@ -64,7 +68,7 @@ export function Pagination({
         )}
       </ul>
       {page < totalPages ? (
-        <Link className={`${item} gap-1 text-ink hover:bg-surface`} href={href(page + 1)}>
+        <Link className={`${item} gap-1 text-ink hover:bg-paper-deep`} href={href(page + 1)}>
           <span className="hidden sm:inline">Next</span>
           <span className="sr-only sm:hidden">Next page</span>
           <ChevronRight aria-hidden className="size-4" />

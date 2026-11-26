@@ -1,7 +1,6 @@
 import { PackageOpen, SearchX, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { listStoreCategories, listStoreProducts, parseStoreSort } from "@javis-market/api";
-import { buttonClass } from "@/components/ui/button-class";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "../empty-state";
 import { ProductGrid } from "../product-card";
@@ -34,7 +33,6 @@ export async function CatalogView({
     listStoreCategories(),
   ]);
   const filtered = Boolean(params.q || params.stock === "in" || category);
-  const title = category ? category.name : params.q ? `Results for “${params.q}”` : "All products";
   const firstItem = (result.page - 1) * result.pageSize + 1;
   const lastItem = firstItem + result.items.length - 1;
   const countText =
@@ -44,88 +42,111 @@ export async function CatalogView({
         ? `Showing ${firstItem}–${lastItem} of ${result.totalItems} products`
         : `${result.totalItems} ${result.totalItems === 1 ? "product" : "products"}`;
 
+  const eyebrow = category ? "Aisle" : params.q ? "Search" : "The catalog";
+
   return (
-    <div className="mx-auto max-w-shop px-4 pt-6 pb-4 sm:px-6 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-12 lg:px-10 lg:pt-10">
-      <aside className="hidden lg:block" aria-label="Filters">
-        <div className="sticky top-36">
-          <CatalogFilters
-            categories={categories}
-            activeSlug={category?.slug ?? null}
+    <div className="mx-auto max-w-shop px-page">
+      <header className="grid gap-x-6 gap-y-6 border-b border-hair pt-12 pb-10 lg:grid-cols-12 lg:items-end lg:pt-20 lg:pb-14">
+        <div className="min-w-0 lg:col-span-8">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1
+            id="catalog-title"
+            className={`mt-5 font-headline text-ink ${params.q ? "text-head break-words" : "text-display"}`}
+          >
+            {category ? (
+              category.name
+            ) : params.q ? (
+              <>
+                Results for <em>“{params.q}”</em>
+              </>
+            ) : (
+              <>
+                All <em>products</em>
+              </>
+            )}
+          </h1>
+        </div>
+        <div className="max-w-md text-body text-ink-muted lg:col-span-4">
+          <p aria-live="polite" className="font-semibold text-ink">
+            {countText}
+          </p>
+          {category?.description ? <p className="mt-2">{category.description}</p> : null}
+        </div>
+      </header>
+
+      <div className="pt-8 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 lg:pt-12 xl:gap-20">
+        <aside className="hidden lg:block" aria-label="Filters">
+          <div className="sticky top-28">
+            <CatalogFilters
+              categories={categories}
+              activeSlug={category?.slug ?? null}
+              basePath={basePath}
+              params={params}
+              idPrefix="desktop"
+            />
+          </div>
+        </aside>
+
+        <section aria-labelledby="catalog-title" className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hair pb-5">
+            <div className="min-w-0 flex-1 empty:hidden">
+              <ActiveFilters basePath={basePath} params={params} category={category} />
+            </div>
+            <div className="ml-auto flex items-center gap-2">
+              <details className="relative lg:hidden">
+                <summary className="flex h-11 cursor-pointer list-none items-center gap-2 border border-hair-strong px-4 text-small font-bold text-ink transition-colors hover:border-ink [&::-webkit-details-marker]:hidden">
+                  <SlidersHorizontal aria-hidden className="size-4" />
+                  Filters
+                </summary>
+                <div className="absolute right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] border border-hair bg-paper p-5 shadow-raised sm:right-auto sm:left-0">
+                  <CatalogFilters
+                    categories={categories}
+                    activeSlug={category?.slug ?? null}
+                    basePath={basePath}
+                    params={params}
+                    idPrefix="mobile"
+                  />
+                </div>
+              </details>
+              <SortControl basePath={basePath} params={params} />
+            </div>
+          </div>
+
+          <div className="mt-10">
+            {result.items.length > 0 ? (
+              <ProductGrid products={result.items} priorityCount={4} />
+            ) : filtered ? (
+              <EmptyState
+                icon={SearchX}
+                title="No products match your filters"
+                action={
+                  <Link href="/products" className="btn btn-primary">
+                    Clear filters
+                  </Link>
+                }
+              >
+                Try a different search term, another category or include out-of-stock items.
+              </EmptyState>
+            ) : (
+              <EmptyState icon={PackageOpen} title="No products available yet">
+                Our catalog is being prepared. Please check back soon.
+              </EmptyState>
+            )}
+          </div>
+
+          <Pagination
+            page={result.page}
+            totalPages={result.totalPages}
             basePath={basePath}
-            params={params}
-            idPrefix="desktop"
+            className="mt-20 border-t border-hair pt-8"
+            params={{
+              q: params.q,
+              sort: sort === "newest" ? undefined : sort,
+              stock: params.stock === "in" ? "in" : undefined,
+            }}
           />
-        </div>
-      </aside>
-
-      <section aria-labelledby="catalog-title" className="min-w-0">
-        <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-          <div>
-            <h1 id="catalog-title" className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              {title}
-            </h1>
-            <p className="mt-2 text-ink-muted" aria-live="polite">
-              {countText}
-              {category?.description ? <span className="text-ink-subtle"> · {category.description}</span> : null}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <details className="relative lg:hidden">
-              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:border-ink-subtle [&::-webkit-details-marker]:hidden">
-                <SlidersHorizontal aria-hidden className="size-4" />
-                Filters
-              </summary>
-              <div className="absolute left-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-3 shadow-raised">
-                <CatalogFilters
-                  categories={categories}
-                  activeSlug={category?.slug ?? null}
-                  basePath={basePath}
-                  params={params}
-                  idPrefix="mobile"
-                />
-              </div>
-            </details>
-            <SortControl basePath={basePath} params={params} />
-          </div>
-        </header>
-
-        <div className="mt-5 empty:hidden">
-          <ActiveFilters basePath={basePath} params={params} category={category} />
-        </div>
-
-        <div className="mt-8">
-          {result.items.length > 0 ? (
-            <ProductGrid products={result.items} priorityCount={4} />
-          ) : filtered ? (
-            <EmptyState
-              icon={SearchX}
-              title="No products match your filters"
-              action={
-                <Link href="/products" className={buttonClass("primary")}>
-                  Clear filters
-                </Link>
-              }
-            >
-              Try a different search term, another category or include out-of-stock items.
-            </EmptyState>
-          ) : (
-            <EmptyState icon={PackageOpen} title="No products available yet">
-              Our catalog is being prepared. Please check back soon.
-            </EmptyState>
-          )}
-        </div>
-
-        <Pagination
-          page={result.page}
-          totalPages={result.totalPages}
-          basePath={basePath}
-          params={{
-            q: params.q,
-            sort: sort === "newest" ? undefined : sort,
-            stock: params.stock === "in" ? "in" : undefined,
-          }}
-        />
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

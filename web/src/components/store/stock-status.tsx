@@ -15,7 +15,7 @@ export function StockStatus({
 }) {
   if (!inStock) {
     return (
-      <p className={`flex items-center gap-1.5 text-sm font-medium text-ink-muted ${className}`}>
+      <p className={`flex items-center gap-1.5 text-small font-semibold text-ink-muted ${className}`}>
         <CircleX aria-hidden className="size-4 shrink-0" />
         Out of stock
       </p>
@@ -23,14 +23,14 @@ export function StockStatus({
   }
   if (available !== undefined && available <= 5) {
     return (
-      <p className={`flex items-center gap-1.5 text-sm font-medium text-warning ${className}`}>
+      <p className={`flex items-center gap-1.5 text-small font-semibold text-warning ${className}`}>
         <CircleAlert aria-hidden className="size-4 shrink-0" />
         Only {available} left
       </p>
     );
   }
   return (
-    <p className={`flex items-center gap-1.5 text-sm font-medium text-success ${className}`}>
+    <p className={`flex items-center gap-1.5 text-small font-semibold text-success ${className}`}>
       <CircleCheck aria-hidden className="size-4 shrink-0" />
       In stock
     </p>

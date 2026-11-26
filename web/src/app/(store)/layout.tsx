@@ -10,10 +10,10 @@ export const dynamic = "force-dynamic";
 export default async function StoreLayout({ children }: { readonly children: ReactNode }) {
   const [categories, cartCount] = await Promise.all([listStoreCategories(), getCartToken().then(getCartItemCount)]);
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col bg-paper">
       <a
         href="#main"
-        className="sr-only z-50 rounded-md bg-brand px-4 py-2 font-semibold text-brand-contrast focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 bg-brand px-4 py-2 font-semibold text-brand-contrast focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>

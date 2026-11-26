@@ -22,12 +22,12 @@ export function QuantityStepper({
 }) {
   const clamp = (n: number) => Math.min(Math.max(1, Number.isFinite(n) ? Math.trunc(n) : 1), Math.max(1, max));
   const button =
-    "text-ink hover:bg-canvas-muted flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-40";
+    "text-ink hover:bg-paper-deep transition-colors flex size-12 items-center justify-center disabled:cursor-not-allowed disabled:opacity-40";
   return (
-    <div className="inline-flex items-center rounded-md border border-line-strong bg-surface">
+    <div className="inline-flex items-center border border-hair-strong">
       <button
         type="button"
-        className={`${button} rounded-l-md`}
+        className={button}
         onClick={() => onChange(clamp(value - 1))}
         disabled={disabled || value <= 1}
         aria-label="Decrease quantity"
@@ -47,11 +47,11 @@ export function QuantityStepper({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(clamp(Number(event.target.value)))}
-        className="h-11 w-12 [appearance:textfield] border-x-0 bg-transparent text-center text-base font-semibold text-ink focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="h-12 w-12 [appearance:textfield] border-x-0 bg-transparent text-center text-base font-semibold text-ink focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
       />
       <button
         type="button"
-        className={`${button} rounded-r-md`}
+        className={button}
         onClick={() => onChange(clamp(value + 1))}
         disabled={disabled || value >= max}
         aria-label="Increase quantity"
